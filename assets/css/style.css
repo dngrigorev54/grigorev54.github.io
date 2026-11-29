@@ -5449,3 +5449,131 @@ TIMELINE STYLES (Опыт)
         font-size: 1.1rem;
     }
 }
+
+/* ==========================================================
+   MONOKAI THEME FOR JEKYLL HIGHLIGHT
+   ========================================================== */
+
+.highlight,
+pre.highlight {
+    background: #272822; /* Основной фон Monokai */
+    color: #f8f8f2;      /* Базовый цвет текста */
+    padding: 1.5em;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    border: 1px solid #3e3d32;
+    margin: 1.5rem 0;
+}
+
+/* Убираем лишние отступы для вложенного pre */
+.highlight pre {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+}
+
+/* ==========================================================
+   ТОКЕНЫ (Цвета Monokai)
+   ========================================================== */
+
+/* Комментарии */
+.highlight .c, .highlight .cm, .highlight .cp, .highlight .c1, .highlight .cs {
+    color: #75715e;
+    font-style: italic;
+}
+
+/* Ключевые слова (if, else, function, var, return...) */
+.highlight .k, .highlight .kc, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kt {
+    color: #f92672;
+    font-weight: bold;
+}
+
+/* Строки (текст в кавычках) */
+.highlight .s, .highlight .sb, .highlight .sc, .highlight .sd, .highlight .s2, .highlight .se, .highlight .sh, .highlight .si, .highlight .sx, .highlight .s1 {
+    color: #e6db74;
+}
+
+/* Числа, константы */
+.highlight .m, .highlight .mf, .highlight .mh, .highlight .mi, .highlight .mo, .highlight .il {
+    color: #ae81ff;
+}
+
+/* Функции и методы */
+.highlight .nf, .highlight .fm {
+    color: #a6e22e;
+}
+
+/* Классы и типы */
+.highlight .nc, .highlight .nn, .highlight .no, .highlight .nd, .highlight .ni, .highlight .ne, .highlight .nl, .highlight .nx {
+    color: #a6e22e;
+}
+
+/* Переменные и атрибуты */
+.highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi, .highlight .vm {
+    color: #f8f8f2;
+}
+
+/* Теги HTML */
+.highlight .nt {
+    color: #f92672;
+}
+
+/* Атрибуты HTML */
+.highlight .na {
+    color: #a6e22e;
+}
+
+/* Операторы (+, -, =, *, /) */
+.highlight .o, .highlight .ow {
+    color: #f92672;
+}
+
+/* Знаки препинания */
+.highlight .p {
+    color: #f8f8f2;
+}
+
+/* Встроенный код (внутри текста) */
+.highlight .err {
+    color: #960050;
+    background-color: #1e0010;
+}
+
+/* ==========================================================
+   СПЕЦИАЛЬНЫЕ ПРАВИЛА ДЛЯ ЯЗЫКОВ
+   ========================================================== */
+
+/* --- HTML --- */
+.language-html .highlight .nt { color: #f92672; } /* Теги */
+.language-html .highlight .na { color: #a6e22e; } /* Атрибуты */
+.language-html .highlight .s  { color: #e6db74; } /* Значения атрибутов */
+.language-html .highlight .c  { color: #75715e; } /* Комментарии */
+
+/* --- CSS --- */
+.language-css .highlight .nc { color: #a6e22e; } /* Классы и селекторы */
+.language-css .highlight .nv { color: #f8f8f2; } /* Свойства */
+.language-css .highlight .m  { color: #ae81ff; } /* Значения (px, em, %) */
+.language-css .highlight .k  { color: #f92672; } /* !important, @media */
+
+/* --- JavaScript --- */
+.language-javascript .highlight .kd { color: #f92672; } /* var, let, const */
+.language-javascript .highlight .nx { color: #a6e22e; } /* Имена функций */
+.language-javascript .highlight .s  { color: #e6db74; } /* Строки */
+.language-javascript .highlight .mi { color: #ae81ff; } /* Числа */
+
+/* --- PHP --- */
+.language-php .highlight .cp { color: #75715e; } /* <?php ?>
+.language-php .highlight .k  { color: #f92672; } /* echo, if, function */
+.language-php .highlight .nv { color: #f8f8f2; } /* $переменные */
+.language-php .highlight .s  { color: #e6db74; } /* Строки */
+.language-php .highlight .nf { color: #a6e22e; } /* Имена функций */
+
+/* --- MySQL --- */
+.language-sql .highlight .k  { color: #f92672; text-transform: uppercase; } /* SELECT, FROM, WHERE */
+.language-sql .highlight .nv { color: #f8f8f2; } /* Имена таблиц и колонок */
+.language-sql .highlight .s  { color: #e6db74; } /* Строковые значения */
+.language-sql .highlight .m  { color: #ae81ff; } /* Числа */

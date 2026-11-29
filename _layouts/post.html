@@ -77,3 +77,47 @@ layout: default
             class="fas fa-comments"></i></button>
 </div>
 
+
+<style>
+    pre {
+  position: relative;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  background: var(--orange);
+  border: none;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+
+</style>
+
+<!-- Button copy code -->
+<script>
+
+document.querySelectorAll('pre').forEach((preBlock) => {
+  const button = document.createElement('button');
+  button.className = 'copy-btn';
+  button.textContent = 'Копировать';
+
+  button.addEventListener('click', async () => {
+    const code = preBlock.querySelector('code')?.innerText || preBlock.innerText;
+    await navigator.clipboard.writeText(code);
+    button.textContent = 'Скопировано!';
+    setTimeout(() => (button.textContent = 'Копировать'), 2000);
+  });
+
+  preBlock.appendChild(button);
+});
+
+
+</script>
+

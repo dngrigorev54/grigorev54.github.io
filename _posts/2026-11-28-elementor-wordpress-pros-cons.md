@@ -5,7 +5,7 @@ date: 2026-11-28 08:00:00 +0700
 categories: [wordPress, elementor]
 tags: [elementor, wordpress]
 image: /assets/images/hosting-crash.jpg
-description: "Честный разбор связки WordPress + Elementor. Когда конструктор спасает бюджет, а когда становится головной болью разработчика."
+description: "Честный разбор связки WordPress + Elementor. Когда конструктор спасает бюджет, а когда становится головной болью разработчика, разработка сайта новосибирск"
 image_alt: "WordPress и Elementor"
 author: "Дмитрий Григорьев"
 toc: true # Включает оглавление, если ваша тема поддерживает этот параметр
