@@ -9,6 +9,30 @@
     </div>
 </footer>
 
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Уведомление о cookies">
+    <div class="cookie-banner__inner">
+        <div class="cookie-banner__icon">
+            <i class="fas fa-cookie-bite"></i>
+        </div>
+        <div class="cookie-banner__text">
+            <p class="cookie-banner__title">Мы используем cookies</p>
+            <p class="cookie-banner__desc">
+                Этот сайт использует файлы cookie, чтобы запоминать ваши настройки и делать работу удобнее.
+                Продолжая пользоваться сайтом, вы соглашаетесь с этим.
+                <a href="/privacy/" class="cookie-banner__link">Политика конфиденциальности</a>
+            </p>
+        </div>
+        <div class="cookie-banner__actions">
+            <button type="button" class="cookie-banner__btn cookie-banner__btn--accept" id="cookieAccept">
+                <i class="fas fa-check"></i> Принять
+            </button>
+            <button type="button" class="cookie-banner__btn cookie-banner__btn--decline" id="cookieDecline">
+                Отклонить
+            </button>
+        </div>
+    </div>
+</div>
+
 
 
 <!-- Yandex.Metrika counter -->
@@ -24,3 +48,75 @@
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114745288" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
+
+<script>
+
+    /* ===== COOKIE CONSENT (3 дня) ===== */
+(function () {
+    const banner = document.getElementById('cookieBanner');
+    if (!banner) return;
+
+    const KEY = 'cookie_consent_v1';
+    const TTL_MS = 3 * 24 * 60 * 60 * 1000; // 3 дня
+
+    function isConsentValid() {
+        try {
+            const raw = localStorage.getItem(KEY);
+            if (!raw) return false;
+            const data = JSON.parse(raw);
+            if (!data || !data.expires || Date.now() > data.expires) {
+                localStorage.removeItem(KEY);
+                return false;
+            }
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function saveConsent(value) {
+        const payload = {
+            value: value,              // 'accepted' | 'declined'
+            expires: Date.now() + TTL_MS,
+            savedAt: new Date().toISOString()
+        };
+        try {
+            localStorage.setItem(KEY, JSON.stringify(payload));
+        } catch (e) {
+            /* localStorage недоступен (приватный режим) — баннер просто скроется */
+        }
+    }
+
+    function hideBanner() {
+        banner.classList.remove('is-visible');
+        setTimeout(() => banner.remove(), 400);
+    }
+
+    // Показываем баннер, если согласия нет или оно истекло
+    if (!isConsentValid()) {
+        // небольшая задержка, чтобы не мигать при загрузке
+        setTimeout(() => banner.classList.add('is-visible'), 600);
+    } else {
+        banner.remove();
+    }
+
+    const acceptBtn = document.getElementById('cookieAccept');
+    const declineBtn = document.getElementById('cookieDecline');
+
+    if (acceptBtn) {
+        acceptBtn.addEventListener('click', () => {
+            saveConsent('accepted');
+            hideBanner();
+            // здесь можно инициализировать аналитику
+            // if (window.ym) window.ym(...)
+        });
+    }
+
+    if (declineBtn) {
+        declineBtn.addEventListener('click', () => {
+            saveConsent('declined');
+            hideBanner();
+        });
+    }
+})();
+</script>
