@@ -1,20 +1,54 @@
-{% assign crumbs = page.url | remove: '/index.html' | split: '/' %}
-{% if crumbs.size > 1 %}
+{%- comment -%}
+Хлебные крошки с поддержкой русских названий:
+- Категории берутся из page.categories / page.category
+  и переводятся через site.data.categories
+- Посты используют page.title
+- Страницы используют page.title
+- Промежуточные сегменты URL (год/месяц) остаются как есть
+{%- endcomment -%}
+
 <nav class="breadcrumbs" aria-label="breadcrumb">
     <ol>
         <li><a href="{{ '/' | relative_url }}">Главная</a></li>
-        {% for crumb in crumbs offset: 1 %}
-            {% if forloop.last %}
-                <li class="active" aria-current="page">{{ crumb | replace: '-', ' ' | remove: '.html' | capitalize }}</li>
-            {% else %}
-                {% assign crumb_limit = forloop.index | plus: 1 %}
+
+        {%- if page.layout == 'post' -%}
+            {%- comment -%} Пост: Главная → Блог → [Категория] → Заголовок {%- endcomment -%}
+            <li><a href="{{ '/blog/' | relative_url }}">Блог</a></li>
+
+            {%- assign cat_slug = page.category | default: page.categories[0] -%}
+            {%- if cat_slug -%}
+                {%- assign cat_ru = site.data.categories[cat_slug] | default: cat_slug -%}
                 <li>
-                    <a href="{% for c in crumbs limit: crumb_limit %}{{ c | append: '/' }}{% endfor %}">
-                        {{ crumb | replace: '-', ' ' | remove: '.html' | capitalize }}
+                    <a href="{{ '/category/' | append: cat_slug | append: '/' | relative_url }}">
+                        {{ cat_ru }}
                     </a>
                 </li>
-            {% endif %}
-        {% endfor %}
+            {%- endif -%}
+
+            <li class="active" aria-current="page">{{ page.title }}</li>
+
+        {%- elsif page.url == '/blog/' -%}
+            {%- comment -%} Листинг блога {%- endcomment -%}
+            <li class="active" aria-current="page">Блог</li>
+
+        {%- else -%}
+            {%- comment -%} Обычная страница: разбираем URL, но название берём из title {%- endcomment -%}
+            {%- assign crumbs = page.url | remove: '/index.html' | split: '/' -%}
+            {%- for crumb in crumbs offset: 1 -%}
+                {%- if forloop.last -%}
+                    <li class="active" aria-current="page">
+                        {{ page.title | default: crumb | replace: '-', ' ' | capitalize }}
+                    </li>
+                {%- else -%}
+                    {%- assign crumb_limit = forloop.index | plus: 1 -%}
+                    {%- assign crumb_ru = site.data.categories[crumb] | default: crumb | replace: '-', ' ' | capitalize -%}
+                    <li>
+                        <a href="{% for c in crumbs limit: crumb_limit %}{{ c | append: '/' }}{% endfor %}">
+                            {{ crumb_ru }}
+                        </a>
+                    </li>
+                {%- endif -%}
+            {%- endfor -%}
+        {%- endif -%}
     </ol>
 </nav>
-{% endif %}

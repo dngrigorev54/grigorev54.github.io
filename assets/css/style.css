@@ -5724,3 +5724,37 @@ pre.highlight {
     display: none !important;
   }
 }
+
+
+.breadcrumbs {
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+.breadcrumbs ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+.breadcrumbs li {
+    color: var(--text-muted);
+}
+.breadcrumbs li:not(:last-child)::after {
+    content: '/';
+    margin-left: 0.5rem;
+    opacity: 0.5;
+}
+.breadcrumbs a {
+    color: var(--orange);
+    text-decoration: none;
+}
+.breadcrumbs a:hover {
+    text-decoration: underline;
+}
+.breadcrumbs .active {
+    color: var(--text);
+    font-weight: 600;
+}

@@ -1,6 +1,6 @@
 ---
 layout: privacy
-# title: Политика кофиденциальности
+title: Политика кофиденциальности
 permalink: /privacy/
 noindex: true
 sitemap: false
