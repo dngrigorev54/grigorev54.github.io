@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: privacy
 # title: Политика кофиденциальности
 permalink: /privacy/
 noindex: true
