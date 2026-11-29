@@ -18,36 +18,27 @@
     }
 
     /* ==========================================================
-       2. ПЛАВНЫЙ СКРОЛЛ ПО ЯКОРЯМ
-       (пропускает ссылки внутри dotted-scrollspy — у них свой обработчик)
+       ЗАКРЫТИЕ МОБИЛЬНОГО МЕНЮ ПРИ КЛИКЕ ПО ССЫЛКЕ
+       Работает для любых ссылок внутри navbar: index.html#pains,
+       blog.html, #contact и т.д.
        ========================================================== */
-    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-        if (anchor.closest('.dotted-scrollspy')) return;
-
-        anchor.addEventListener('click', function (e) {
-            const href = this.getAttribute('href');
-            if (href === '#' || href === '') return;
-
-            const target = document.querySelector(href);
-            if (!target) return;
-
-            e.preventDefault();
-
-            const navCollapse = document.getElementById('navContent');
-            if (navCollapse && navCollapse.classList.contains('show')) {
-                const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
-                if (bsCollapse) bsCollapse.hide();
-            }
-
-            const offset = 80;
-            let targetTop = target.getBoundingClientRect().top + window.scrollY - offset;
-            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-            if (targetTop > maxScroll) targetTop = maxScroll;
-            if (targetTop < 0) targetTop = 0;
-
-            window.scrollTo({ top: targetTop, behavior: 'smooth' });
+    const navCollapseEl = document.getElementById('navContent');
+    if (navCollapseEl) {
+        navCollapseEl.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                // Если меню открыто — закрываем
+                if (navCollapseEl.classList.contains('show')) {
+                    const bsCollapse = bootstrap.Collapse.getInstance(navCollapseEl);
+                    if (bsCollapse) {
+                        bsCollapse.hide();
+                    } else {
+                        // На случай, если Bootstrap не инициализировал collapse
+                        navCollapseEl.classList.remove('show');
+                    }
+                }
+            });
         });
-    });
+    }
 
     /* ==========================================================
        3. DOTTED-SCROLLSPY
