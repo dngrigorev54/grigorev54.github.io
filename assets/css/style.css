@@ -2375,6 +2375,20 @@ footer i {
     transform: rotate(45deg);
 }
 
+
+/* Скрываем Speed Dial на мобильных и планшетах */
+@media (max-width: 991.98px) {
+  .speed-dial {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .speed-dial {
+    display: none !important;
+  }
+}
+
 /* ============================================================
    22. MOBILE CTA (sticky снизу)
    ============================================================ */
