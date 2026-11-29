@@ -13,7 +13,6 @@ description: "Изучаем CSS Grid Layout — мощный инструмен
 ---
 
 
-## CSS Grid Layout: Полное руководство по созданию современных сеток
 
 * TOC
 {:toc}
