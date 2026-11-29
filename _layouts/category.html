@@ -4,7 +4,7 @@ layout: default
 <section class="page-header">
     <div class="container">
         {% assign category_name = site.data.categories[page.category] %}
-        <h1 class="page-title">Категория: <span class="highlight">{{ category_name | default: page.category }}</span></h1>
+        <h1 class="page-title">Категория: <span style="color: var(--orange);">{{ category_name | default: page.category }}</span></h1>
     </div>
 </section>
 

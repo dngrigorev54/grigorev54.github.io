@@ -1118,14 +1118,14 @@ section {
     color: var(--text);
 }
 
-.holding-highlight-2s {
+.holding-highlights-2 {
     display: flex;
     flex-wrap: wrap;
     gap: 0.7rem;
     margin: 1.5rem 0;
 }
 
-.holding-highlight-2s span {
+.holding-highlights-2 span {
     background: rgba(255, 122, 26, 0.1);
     border: 1px solid rgba(255, 122, 26, 0.25);
     color: var(--orange);
