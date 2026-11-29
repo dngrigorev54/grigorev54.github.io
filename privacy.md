@@ -3,6 +3,7 @@ layout: page
 # title: Политика кофиденциальности
 permalink: /privacy/
 noindex: true
+sitemap: false
 ---
 
 # ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ

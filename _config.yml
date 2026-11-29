@@ -9,6 +9,9 @@ base_path: /images
 markdown: kramdown
 permalink: /blog/:year/:month/:day/:title/
 
+# Отключает безопасный режим — иначе сторонние плагины не загрузятся
+safe: false
+
 collections:
   - blog
 
