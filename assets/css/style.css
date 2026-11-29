@@ -537,13 +537,13 @@ a:hover {
     animation: fadeUp 1s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
 }
 
-.hero-title .highlight {
+.hero-title .highlight-2 {
     color: var(--orange);
     position: relative;
     display: inline-block;
 }
 
-.hero-title .highlight::after {
+.hero-title .highlight-2::after {
     content: '';
     position: absolute;
     bottom: 6px;
@@ -568,7 +568,7 @@ a:hover {
     font-weight: 600;
 }
 
-.hero-sub .ai-highlight {
+.hero-sub .ai-highlight-2 {
     color: var(--ai-color);
     font-weight: 600;
     white-space: nowrap;
@@ -1104,7 +1104,7 @@ section {
     line-height: 1.25;
 }
 
-.holding-card h3 .highlight {
+.holding-card h3 .highlight-2 {
     color: var(--orange);
 }
 
@@ -1118,14 +1118,14 @@ section {
     color: var(--text);
 }
 
-.holding-highlights {
+.holding-highlight-2s {
     display: flex;
     flex-wrap: wrap;
     gap: 0.7rem;
     margin: 1.5rem 0;
 }
 
-.holding-highlights span {
+.holding-highlight-2s span {
     background: rgba(255, 122, 26, 0.1);
     border: 1px solid rgba(255, 122, 26, 0.25);
     color: var(--orange);
@@ -2459,7 +2459,7 @@ footer i {
     animation: fadeUp 1s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
 }
 
-.page-title .highlight {
+.page-title .highlight-2 {
     color: var(--orange);
 }
 
@@ -3244,7 +3244,7 @@ footer i {
     animation: fadeUp 1s 0.15s cubic-bezier(0.2, 0.9, 0.3, 1) both;
 }
 
-.error-title .highlight {
+.error-title .highlight-2 {
     color: var(--orange);
 }
 
@@ -3784,7 +3784,7 @@ footer i {
     color: var(--text);
 }
 
-.marketing-total-highlight {
+.marketing-total-highlight-2 {
     color: var(--orange);
     font-weight: 600;
 }
@@ -5173,7 +5173,7 @@ TIMELINE STYLES (Опыт)
     font-family: 'Inter', sans-serif; /* Можно заменить на моноширинный для цифр */
 }
 
-.rc-value.highlight {
+.rc-value.highlight-2 {
     color: var(--orange);
     font-weight: 700;
     font-size: 1.1rem;
