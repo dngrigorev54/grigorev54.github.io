@@ -8,6 +8,7 @@ author: "Дмитрий Григорьев"
 # cover: /assets/img/posts/how_one_hosting.webp
 image_alt: "Подробный гайд по настройке файла .htaccess"
 description: "Подробный гайд по настройке файла .htaccess и выбору плагинов для защиты WordPress от хакеров. Защита админки, безопасность файлов и лучшие практики."
+permalink: /category/security/Wordpress-security-htaccess-plugins
 ---
 
 

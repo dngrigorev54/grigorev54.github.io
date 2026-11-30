@@ -8,6 +8,7 @@ author: "Дмитрий Григорьев"
 # cover: /assets/img/posts/how_one_hosting.webp
 image_alt: "продвижение сайта"
 description: "Изучаем CSS Grid Layout — мощный инструмент для создания двумерных макетов. Разбираем синтаксис, примеры кода, разработка сайта в новосибирске"
+permalink: /category/css/css-grid-layout-guide
 
 ---
 

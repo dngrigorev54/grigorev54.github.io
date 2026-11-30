@@ -8,6 +8,7 @@ author: "Дмитрий Григорьев"
 # cover: /assets/img/posts/how_one_hosting.webp
 image_alt: "Десять сайтов на одном хостинге вышли из строя: массовое заражение и восстановление"
 description: "десять сайтов на разных CMS на одном аккаунте виртуального хостинга одновременно вышли из строя. Разработка сайта новосибирск, взлом сайта, вирус на сайте "
+permalink: /category/security/How-one-hosting-account-took-down-ten-websites
 ---
 
 <!-- ![Обложка статьи: массовое заражение сайтов на одном хостинге](/assets/img/posts/how_one_hosting.webp) -->
