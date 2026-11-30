@@ -488,3 +488,51 @@
         });
     }
 })();
+
+/* ==========================================================
+   13. LAZY LOAD ДЛЯ ВСЕХ КАРТИНОК
+   ========================================================== */
+const lazyImages = document.querySelectorAll('img.lazy-img');
+
+if (lazyImages.length > 0) {
+    if ('IntersectionObserver' in window) {
+        const lazyObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+
+                const img = entry.target;
+                const src = img.getAttribute('data-src');
+                if (!src) return;
+
+                img.src = src;
+                img.removeAttribute('data-src');
+
+                // Когда картинка загрузилась — плавно показываем
+                img.addEventListener('load', function () {
+                    img.classList.add('lazy-loaded');
+                });
+
+                // Отписываемся — картинка уже загружена
+                lazyObserver.unobserve(img);
+            });
+        }, {
+            rootMargin: '200px 0px', // начинаем грузить за 200px до появления
+            threshold: 0.01
+        });
+
+        lazyImages.forEach(function (img) {
+            lazyObserver.observe(img);
+        });
+    } else {
+        // Fallback: если IntersectionObserver нет — грузим всё сразу
+        lazyImages.forEach(function (img) {
+            const src = img.getAttribute('data-src');
+            if (src) {
+                img.src = src;
+                img.removeAttribute('data-src');
+            }
+        });
+    }
+}
+
+
