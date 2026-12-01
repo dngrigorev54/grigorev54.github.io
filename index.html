@@ -1326,96 +1326,131 @@ permalink: /
     <p>Заполните форму — я свяжусь с вами удобным способом. Или напишите сразу в Telegram, если так быстрее.</p>
   </div>
 
-  <form class="contact-form" id="contactForm" method="POST" action="https://formspree.io/f/xkjrlozg">
-    <div class="row g-3">
-      <!-- Имя (обязательное) -->
-      <div class="col-md-6">
-        <div class="form-field">
-          <label for="cf-name">Имя <span class="required">*</span></label>
-          <input
-            type="text"
-            id="cf-name"
-            name="name"
-            class="form-input"
-            placeholder="Как к вам обращаться?"
-            required
-            autocomplete="name">
-          <span class="form-error" data-error-for="cf-name"></span>
+   <div class="form-wrapper">
+    <h2>Обсудим вашу задачу?</h2>
+    <p class="form-sub">
+      Заполните форму — я свяжусь с вами в течение 2 часов в рабочее время.
+    </p>
+
+    <form class="contact-form" id="contactForm" method="POST" action="https://formspree.io/f/xkjrlozg" novalidate>
+      <div class="row g-3">
+
+        <!-- Имя -->
+        <div class="col-md-6">
+          <div class="form-field">
+            <label for="cf-name">Имя <span class="required">*</span></label>
+            <input
+              type="text"
+              id="cf-name"
+              name="name"
+              class="form-input"
+              placeholder="Как к вам обращаться?"
+              required
+              autocomplete="name">
+            <span class="form-error" data-error-for="cf-name"></span>
+          </div>
+        </div>
+
+        <!-- Телефон -->
+        <div class="col-md-6">
+          <div class="form-field">
+            <label for="cf-phone">Телефон <span class="required">*</span></label>
+            <input
+              type="tel"
+              id="cf-phone"
+              name="phone"
+              class="form-input"
+              placeholder="+7 (___) ___-__-__"
+              required
+              autocomplete="tel">
+            <span class="form-error" data-error-for="cf-phone"></span>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-6">
+          <div class="form-field">
+            <label for="cf-email">Email</label>
+            <input
+              type="email"
+              id="cf-email"
+              name="email"
+              class="form-input"
+              placeholder="you@example.com"
+              autocomplete="email">
+            <span class="form-error" data-error-for="cf-email"></span>
+          </div>
+        </div>
+
+        <!-- Telegram -->
+        <div class="col-md-6">
+          <div class="form-field">
+            <label for="cf-telegram">Telegram</label>
+            <input
+              type="text"
+              id="cf-telegram"
+              name="telegram"
+              class="form-input"
+              placeholder="@username"
+              autocomplete="off">
+            <span class="form-error" data-error-for="cf-telegram"></span>
+          </div>
+        </div>
+
+        <!-- Футер: заметка, согласие, кнопка -->
+        <div class="col-12">
+          <div class="form-footer">
+            <div 
+  style="height: 100px"
+  id="captcha-container"
+  class="smart-captcha"
+  data-sitekey="ysc1_KvferJkeFnZSEiaTR5ZOnm1TqoAnaG6nvqgTc94q85fe5010"
+></div>
+
+            <p class="form-note mt-3">
+              <i class="fas fa-lock"></i>
+              Данные не передаются третьим лицам. Отвечу лично.
+            </p>
+
+            <!-- Чекбокс согласия -->
+            <div class="form-consent">
+              <label class="form-checkbox-label" for="cf-consent">
+                <input
+                  type="checkbox"
+                  id="cf-consent"
+                  name="consent"
+                  class="form-checkbox"
+                  required>
+                <span class="form-checkbox-box" aria-hidden="true"></span>
+                <span class="form-checkbox-text">
+                  Нажимая кнопку «Отправить», я даю своё согласие на обработку моих
+                  персональных данных в соответствии с
+                  <a href="/privacy/" target="_blank" rel="noopener" class="form-consent-link">
+                    О персональных данных
+                  </a>
+                </span>
+              </label>
+              <span class="form-error" data-error-for="cf-consent"></span>
+            </div>
+
+            <button type="submit" class="btn-form-submit" id="cf-submit">
+              <i class="fas fa-paper-plane"></i>
+              <span>Отправить заявку</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- Телефон (обязательное) -->
-      <div class="col-md-6">
-        <div class="form-field">
-          <label for="cf-phone">Телефон <span class="required">*</span></label>
-          <input
-            type="tel"
-            id="cf-phone"
-            name="phone"
-            class="form-input"
-            placeholder="+7 (___) ___-__-__"
-            required
-            autocomplete="tel">
-          <span class="form-error" data-error-for="cf-phone"></span>
+      <!-- Сообщение об успехе -->
+      <div class="form-success" id="formSuccess" hidden>
+        <i class="fas fa-check-circle"></i>
+        <div>
+          <strong>Заявка отправлена!</strong>
+          <p>Спасибо, я свяжусь с вами в течение 2 часов в рабочее время.</p>
         </div>
       </div>
-
-      <!-- Email (необязательное) -->
-      <div class="col-md-6">
-        <div class="form-field">
-          <label for="cf-email">Email</label>
-          <input
-            type="email"
-            id="cf-email"
-            name="email"
-            class="form-input"
-            placeholder="you@example.com"
-            autocomplete="email">
-          <span class="form-error" data-error-for="cf-email"></span>
-        </div>
-      </div>
-
-      <!-- Telegram (необязательное) -->
-      <div class="col-md-6">
-        <div class="form-field">
-          <label for="cf-telegram">Telegram</label>
-          <input
-            type="text"
-            id="cf-telegram"
-            name="telegram"
-            class="form-input"
-            placeholder="@username"
-            autocomplete="off">
-          <span class="form-error" data-error-for="cf-telegram"></span>
-        </div>
-      </div>
-      <input type="text" name="_gotcha" style="display:none" />
-
-      <!-- Согласие + кнопка -->
-      <div class="col-12">
-        <div class="form-footer">
-          <p class="form-note">
-            <i class="fas fa-lock"></i>
-            Данные не передаются третьим лицам. Отвечу лично.
-          </p>
-          <button type="submit" class="btn-form-submit" id="cf-submit">
-            <i class="fas fa-paper-plane"></i>
-            <span>Отправить заявку</span>
-          </button>
-        </div>
-            <a href="/privacy/">&nbsp;&nbsp;&nbsp;&nbsp;Политика кофиденциальности</a>
-      </div>
-    </div>
-
-    <!-- Сообщение об успехе -->
-    <div class="form-success" id="formSuccess" hidden>
-      <i class="fas fa-check-circle"></i>
-      <div>
-        <strong>Заявка отправлена!</strong>
-        <p>Спасибо, я свяжусь с вами в ближайшее время.</p>
-      </div>
-    </div>
-  </form>
+    </form>
+  </div>
 </div>
 </div>
         
