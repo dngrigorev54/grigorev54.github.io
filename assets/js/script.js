@@ -535,6 +535,101 @@ if (lazyImages.length > 0) {
     }
 }
 
+/* ==========================================================
+   ОТПРАВКА ФОРМЫ НА FORMSPREE (AJAX) + ПОКАЗ УСПЕХА
+   ========================================================== */
+const contactForm = document.getElementById('contactForm');
 
+if (contactForm) {
+    const submitBtn = document.getElementById('cf-submit');
+    const successBox = document.getElementById('formSuccess');
+
+    // Простая валидация обязательных полей
+    function validateForm() {
+        let isValid = true;
+
+        // Очищаем прошлые ошибки
+        contactForm.querySelectorAll('.form-error').forEach(function (el) {
+            el.textContent = '';
+        });
+        contactForm.querySelectorAll('.form-input').forEach(function (el) {
+            el.classList.remove('is-invalid');
+        });
+
+        const name = contactForm.querySelector('#cf-name');
+        const phone = contactForm.querySelector('#cf-phone');
+        const email = contactForm.querySelector('#cf-email');
+
+        if (!name.value.trim()) {
+            showFieldError(name, 'Укажите имя');
+            isValid = false;
+        }
+        if (!phone.value.trim()) {
+            showFieldError(phone, 'Укажите телефон');
+            isValid = false;
+        }
+        if (email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+            showFieldError(email, 'Некорректный email');
+            isValid = false;
+        }
+
+        return isValid;
+    }
+
+    function showFieldError(input, message) {
+        input.classList.add('is-invalid');
+        const errorEl = contactForm.querySelector('[data-error-for="' + input.id + '"]');
+        if (errorEl) errorEl.textContent = message;
+    }
+
+    contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        if (!validateForm()) return;
+
+        // Блокируем кнопку на время отправки
+        const originalBtnHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Отправляем…</span>';
+
+        const formData = new FormData(contactForm);
+
+        fetch(contactForm.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'Accept': 'application/json' // ВАЖНО: Formspree вернёт JSON
+            }
+        })
+            .then(function (response) {
+                if (response.ok) {
+                    // Успех
+                    contactForm.reset();
+                    if (successBox) {
+                        successBox.hidden = false;
+                        successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                    submitBtn.innerHTML = '<i class="fas fa-check"></i><span>Отправлено</span>';
+                    setTimeout(function () {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalBtnHtml;
+                        if (successBox) successBox.hidden = true;
+                    }, 6000);
+                } else {
+                    // Ошибка на стороне Formspree
+                    return response.json().then(function (data) {
+                        const msg = (data.errors && data.errors.map(function (er) { return er.message; }).join(', ')) || 'Не удалось отправить заявку.';
+                        throw new Error(msg);
+                    });
+                }
+            })
+            .catch(function (error) {
+                console.error('Formspree error:', error);
+                alert('Ошибка отправки: ' + error.message + '\nПопробуйте позже или напишите в Telegram.');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+            });
+    });
+}
 
 
