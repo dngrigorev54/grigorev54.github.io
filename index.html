@@ -1400,12 +1400,7 @@ permalink: /
         <!-- Футер: заметка, согласие, кнопка -->
         <div class="col-12">
           <div class="form-footer">
-            <!-- <div 
-  style="height: 100px"
-  id="captcha-container"
-  class="smart-captcha"
-  data-sitekey="ysc1_KvferJkeFnZSEiaTR5ZOnm1TqoAnaG6nvqgTc94q85fe5010"
-></div> -->
+
 
             <p class="form-note mt-3">
               <i class="fas fa-lock"></i>
@@ -1433,7 +1428,8 @@ permalink: /
               <span class="form-error" data-error-for="cf-consent"></span>
             </div>
 
-            <button type="submit" class="btn-form-submit" id="cf-submit">
+            <button type="submit" class="btn-form-submit" class="g-recaptcha" data-sitekey="reCAPTCHA_site_key"
+            data-callback='onSubmit' data-action='submit' id="cf-submit">
               <i class="fas fa-paper-plane"></i>
               <span>Отправить заявку</span>
             </button>
