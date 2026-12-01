@@ -1317,46 +1317,7 @@ permalink: /
         </div>
 
 
-<form id="contactForm" method="POST" action="https://formspree.io/f/xkjrlozg">
-    <input type="text" name="name" required placeholder="Имя">
-    <input type="tel" name="phone" required placeholder="Телефон">
-    <input type="email" name="email" placeholder="Email">
-    <input type="text" name="telegram" placeholder="Telegram">
-    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-    <button type="submit">Отправить</button>
-</form>
-
-<script>
-    document.getElementById('contactForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        const form = e.target;
-        const btn = form.querySelector('button[type="submit"]');
-        btn.disabled = true;
-        btn.textContent = 'Отправляем…';
-
-        fetch(form.action, {
-            method: 'POST',
-            body: new FormData(form),
-            headers: { 'Accept': 'application/json' }
-        })
-            .then(function (r) {
-                if (r.ok) {
-                    form.reset();
-                    alert('Заявка отправлена!');
-                } else {
-                    return r.json().then(function (d) { throw new Error(JSON.stringify(d)); });
-                }
-            })
-            .catch(function (err) {
-                alert('Ошибка: ' + err.message);
-            })
-            .finally(function () {
-                btn.disabled = false;
-                btn.textContent = 'Отправить';
-            });
-    });
-</script>
-
+        
 <!-- ФОРМА ОБРАТНОЙ СВЯЗИ -->
 
 <div class="col-md-8 col-sm-12 col-xs-12 offset-md-2 offset-sm-0 offset-xs-0 mb-5">
