@@ -536,49 +536,41 @@ if (lazyImages.length > 0) {
 }
 
 
-(function () {
-    'use strict';
+/* ==========================================================
+   ОТПРАВКА ФОРМЫ НА FORMSPREE (AJAX) + ПОКАЗ УСПЕХА
+   ========================================================== */
+const contactForm = document.getElementById('contactForm');
 
-    const contactForm = document.getElementById('contactForm');
-    if (!contactForm) return;
-
+if (contactForm) {
     const submitBtn = document.getElementById('cf-submit');
     const successBox = document.getElementById('formSuccess');
 
-    /* Валидация обязательных полей */
+    // Простая валидация обязательных полей
     function validateForm() {
         let isValid = true;
 
-        // Очистка прошлых ошибок
+        // Очищаем прошлые ошибки
         contactForm.querySelectorAll('.form-error').forEach(function (el) {
             el.textContent = '';
         });
-        contactForm.querySelectorAll('.form-input, .form-checkbox').forEach(function (el) {
+        contactForm.querySelectorAll('.form-input').forEach(function (el) {
             el.classList.remove('is-invalid');
         });
 
         const name = contactForm.querySelector('#cf-name');
         const phone = contactForm.querySelector('#cf-phone');
         const email = contactForm.querySelector('#cf-email');
-        const consent = contactForm.querySelector('#cf-consent');
 
         if (!name.value.trim()) {
             showFieldError(name, 'Укажите имя');
             isValid = false;
         }
-
         if (!phone.value.trim()) {
             showFieldError(phone, 'Укажите телефон');
             isValid = false;
         }
-
         if (email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
             showFieldError(email, 'Некорректный email');
-            isValid = false;
-        }
-
-        if (consent && !consent.checked) {
-            showFieldError(consent, 'Подтвердите согласие на обработку данных');
             isValid = false;
         }
 
@@ -591,12 +583,12 @@ if (lazyImages.length > 0) {
         if (errorEl) errorEl.textContent = message;
     }
 
-    /* Отправка формы */
     contactForm.addEventListener('submit', function (e) {
         e.preventDefault();
 
         if (!validateForm()) return;
 
+        // Блокируем кнопку на время отправки
         const originalBtnHtml = submitBtn.innerHTML;
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Отправляем…</span>';
@@ -606,26 +598,28 @@ if (lazyImages.length > 0) {
         fetch(contactForm.action, {
             method: 'POST',
             body: formData,
-            headers: { 'Accept': 'application/json' }
+            headers: {
+                'Accept': 'application/json' // ВАЖНО: Formspree вернёт JSON
+            }
         })
             .then(function (response) {
                 if (response.ok) {
+                    // Успех
                     contactForm.reset();
                     if (successBox) {
                         successBox.hidden = false;
                         successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }
                     submitBtn.innerHTML = '<i class="fas fa-check"></i><span>Отправлено</span>';
-
                     setTimeout(function () {
                         submitBtn.disabled = false;
                         submitBtn.innerHTML = originalBtnHtml;
                         if (successBox) successBox.hidden = true;
                     }, 6000);
                 } else {
+                    // Ошибка на стороне Formspree
                     return response.json().then(function (data) {
-                        const msg = (data.errors && data.errors.map(function (er) { return er.message; }).join(', '))
-                            || 'Не удалось отправить заявку.';
+                        const msg = (data.errors && data.errors.map(function (er) { return er.message; }).join(', ')) || 'Не удалось отправить заявку.';
                         throw new Error(msg);
                     });
                 }
@@ -637,7 +631,7 @@ if (lazyImages.length > 0) {
                 submitBtn.innerHTML = originalBtnHtml;
             });
     });
-})();
+}
 
 
 
