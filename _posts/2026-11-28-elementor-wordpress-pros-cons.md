@@ -9,7 +9,7 @@ description: "Честный разбор связки WordPress + Elementor. К
 image_alt: "WordPress и Elementor"
 author: "Дмитрий Григорьев"
 toc: true # Включает оглавление, если ваша тема поддерживает этот параметр
-permalink: /category/wordpress/elementor-wordpress-pros-cons
+permalink: /wordpress/elementor-wordpress-pros-cons
 ---
 
 _Что такое WordPress и Elementor?_
