@@ -2,5 +2,5 @@
 layout: category
 title: "Безопасность"
 category: security
-permalink: /category/security/
+permalink: /security/
 ---

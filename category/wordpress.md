@@ -2,5 +2,5 @@
 layout: category
 title: "WordPress"
 category: wordpress
-permalink: /category/wordpress/
+permalink: /wordpress/
 ---
