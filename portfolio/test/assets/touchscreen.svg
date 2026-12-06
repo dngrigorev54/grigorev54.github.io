@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 530" role="img" aria-labelledby="st">
+  <title id="st">Сенсорное управление AlfaCycler AC-100</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3f8f6"/>
+      <stop offset=".52" stop-color="#e6efec"/>
+      <stop offset="1" stop-color="#dbe9e5"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#8adbd1" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#8adbd1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="case" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".55" stop-color="#eef3f1"/>
+      <stop offset="1" stop-color="#bccbc7"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3e504d"/>
+      <stop offset=".5" stop-color="#182826"/>
+      <stop offset="1" stop-color="#0a1413"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b4342"/>
+      <stop offset=".56" stop-color="#062d31"/>
+      <stop offset="1" stop-color="#041c22"/>
+    </linearGradient>
+    <linearGradient id="tealLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#58d2c4" stop-opacity=".18"/>
+      <stop offset=".55" stop-color="#83e1d4"/>
+      <stop offset="1" stop-color="#39b9ad"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6eae8" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#b4c5c0" stop-opacity=".75"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="26" stdDeviation="28" flood-color="#183e37" flood-opacity=".22"/>
+    </filter>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".9" fill="#0b6d68" opacity=".1"/>
+    </pattern>
+    <clipPath id="screenClip"><path d="M247 109c135-31 311-31 426-3l-14 309c-110 38-290 40-399 4Z"/></clipPath>
+  </defs>
+
+  <rect width="846" height="530" fill="url(#bg)"/>
+  <rect width="846" height="530" fill="url(#grid)"/>
+  <circle cx="491" cy="234" r="320" fill="url(#halo)"/>
+  <ellipse cx="430" cy="471" rx="347" ry="30" fill="#55756f" opacity=".2" filter="url(#blur)"/>
+
+  <g filter="url(#shadow)">
+    <path d="M153 128c144-57 457-74 578-15 34 17 51 43 49 77l-9 221c-2 30-23 51-62 63-143 43-421 40-533 5-35-11-54-29-55-55l-4-238c0-28 12-46 36-58Z" fill="url(#case)"/>
+    <path d="M179 137c130-48 414-59 524-8 25 12 38 27 42 47l-3 25c-122-44-434-37-582 8l-1-25c1-20 8-35 20-47Z" fill="#fbfdfc"/>
+    <path d="M172 176c151-45 458-53 579-4l-8 257c-1 22-18 38-47 47-126 37-399 36-501 5-30-9-44-23-45-45Z" fill="#dce6e3"/>
+
+    <path d="M216 139c131-33 311-34 430-3l-15 301c-105 37-283 39-389 5Z" fill="url(#bezel)"/>
+    <path d="M234 153c117-29 277-30 385-2l-14 280c-94 33-254 35-348 4Z" fill="url(#screen)"/>
+    <path d="M234 153c117-29 277-30 385-2l-1 24c-111-25-268-24-384 3Z" fill="#0c383a"/>
+
+    <g clip-path="url(#screenClip)">
+      <rect x="202" y="145" width="495" height="46" fill="#0b3437"/>
+      <text x="249" y="175" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="2" fill="#c6eee7">ALFACYCLER</text>
+      <text x="629" y="175" font-family="Inter, Arial, sans-serif" font-size="10" fill="#77afa7" text-anchor="end">AC-100</text>
+      <circle cx="233" cy="242" r="4" fill="#5ad4c6"/>
+      <text x="249" y="246" font-family="Inter, Arial, sans-serif" font-size="10.5" fill="#d5f2ed">ПРОТОКОЛ / STANDARD PCR</text>
+      <text x="249" y="262" font-family="Inter, Arial, sans-serif" font-size="8" fill="#5f938c">96 проб · 0,2 мл · 35 циклов</text>
+
+      <g stroke="#1f5b56" stroke-width="1" opacity=".8">
+        <path d="M249 302h209M249 328h209M249 354h209M249 380h209M249 406h209"/>
+        <path d="M262 290v127M314 290v127M366 290v127M418 290v127"/>
+      </g>
+      <path d="M249 386c18-3 25-24 40-27 22-4 24 31 45 28 17-3 23-52 41-55 20-3 22 53 42 49 15-3 20-35 37-39 19-4 27 21 42 16 11-4 18-23 28-25" fill="none" stroke="url(#tealLine)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="295" cy="360" r="3.2" fill="#7ee4d7"/>
+      <circle cx="385" cy="320" r="3.2" fill="#7ee4d7"/>
+      <circle cx="464" cy="354" r="3.2" fill="#7ee4d7"/>
+
+      <g transform="translate(512 296)">
+        <circle cx="51" cy="51" r="44" fill="none" stroke="#175450" stroke-width="8"/>
+        <path d="M51 7a44 44 0 0 1 32 76" fill="none" stroke="#70dbcd" stroke-width="8" stroke-linecap="round"/>
+        <text x="51" y="49" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="400" fill="#f2fcfa" text-anchor="middle">95</text>
+        <text x="51" y="64" font-family="Inter, Arial, sans-serif" font-size="8" fill="#7ab1aa" text-anchor="middle">°C</text>
+      </g>
+
+      <g transform="translate(249 424)">
+        <rect width="103" height="27" rx="13.5" fill="#0d6f69"/>
+        <text x="51.5" y="18" font-family="Inter, Arial, sans-serif" font-size="8" fill="#effcf9" text-anchor="middle" letter-spacing=".8">СТАРТ</text>
+        <rect x="113" width="72" height="27" rx="13.5" fill="#103b39"/>
+        <text x="149" y="18" font-family="Inter, Arial, sans-serif" font-size="8" fill="#80b9b2" text-anchor="middle" letter-spacing=".8">ПАУЗА</text>
+      </g>
+
+      <g opacity=".9">
+        <rect x="592" y="423" width="58" height="25" rx="12.5" fill="#0a302f"/>
+        <path d="M610 435h18M619 426v18" stroke="#71b5ad" stroke-width="1.4" stroke-linecap="round"/>
+      </g>
+      <circle cx="709" cy="217" r="3" fill="#56c9bc"/>
+    </g>
+
+    <path d="M635 162c24 5 44 17 51 32" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.4"/>
+    <g stroke="#9db0ab" opacity=".55" stroke-width="1">
+      <path d="M188 420h23M188 427h23M188 434h23"/>
+      <path d="M657 426h22M657 433h22"/>
+    </g>
+    <text x="186" y="399" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="2.4" fill="#6f837e">ELRON</text>
+    <circle cx="685" cy="414" r="10" fill="#f5f8f7"/>
+    <circle cx="685" cy="414" r="4" fill="none" stroke="#169e94" stroke-width="1.8"/>
+  </g>
+
+  <g opacity=".92">
+    <path d="M733 240c-17 29-28 64-31 104-4 48 9 76 40 83 26 6 49-12 56-47 7-37 1-85-17-126-8-18-33-30-48-14Z" fill="url(#skin)" stroke="#9eb3ae" stroke-width="1"/>
+    <path d="M744 255c-10 23-18 51-20 82-2 28 5 44 20 47" fill="none" stroke="#f9fbfa" stroke-opacity=".6" stroke-width="2"/>
+    <path d="M756 318c-1-12 6-20 17-22 14-3 23 7 23 23 0 1 0 2-.2 3" fill="#dfe7e4" opacity=".7"/>
+    <circle cx="748" cy="342" r="18" fill="#e9efed" opacity=".9"/>
+    <circle cx="748" cy="342" r="10" fill="#d6e3df" opacity=".9"/>
+    <path d="M727 355c13-5 27-4 38 3" fill="none" stroke="#b7c9c4" stroke-width="1"/>
+  </g>
+
+  <g fill="none" stroke="#06666D" opacity=".4" stroke-width="1.1">
+    <path d="M82 321a63 63 0 1 1 28 89"/>
+    <path d="m98 397 13 13 12-16" stroke-linejoin="round"/>
+  </g>
+  <g opacity=".35" fill="#0b6d68">
+    <circle cx="709" cy="96" r="4"/>
+    <circle cx="108" cy="150" r="3"/>
+    <circle cx="760" cy="453" r="2.5"/>
+  </g>
+</svg>

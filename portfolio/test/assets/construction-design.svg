@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 846 530" role="img" aria-labelledby="dt">
+  <title id="dt">Конструкция AlfaCycler AC-100</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbfcfc"/>
+      <stop offset="1" stop-color="#e9f1ef"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#65cabe" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#65cabe" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".58" stop-color="#f2f6f4"/>
+      <stop offset="1" stop-color="#ccd9d5"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfdfc"/>
+      <stop offset=".5" stop-color="#d3deda"/>
+      <stop offset="1" stop-color="#80958f"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b403f"/>
+      <stop offset="1" stop-color="#041e23"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#53c9bb" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#65d5c7"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#1e403a" flood-opacity=".19"/>
+    </filter>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".8" fill="#0b6d68" opacity=".1"/>
+    </pattern>
+    <clipPath id="sc"><rect x="477" y="291" width="192" height="101" rx="7"/></clipPath>
+  </defs>
+
+  <rect width="846" height="530" fill="url(#bg)"/>
+  <rect width="846" height="530" fill="url(#grid)"/>
+  <circle cx="450" cy="235" r="310" fill="url(#halo)"/>
+  <ellipse cx="444" cy="445" rx="342" ry="32" fill="#54766f" opacity=".2" filter="url(#blur)"/>
+  <path d="M0 443h846v87H0z" fill="#f8fbfa"/>
+  <path d="M0 443h846" stroke="#d4e0dc"/>
+
+  <g filter="url(#shadow)">
+    <path d="M220 295c35-48 80-72 136-76l310 7c52 3 91 31 112 79l24 101c-9 31-57 51-126 53l-305 3c-73 1-125-20-139-53Z" fill="url(#body)"/>
+    <path d="M222 295c50-45 100-69 160-71l305 7c58 2 99 30 120 79l4 24c-63-44-132-67-211-73l-297-5c-42 3-78 16-105 40Z" fill="#fbfdfc"/>
+    <path d="M262 248c71-55 287-69 387-18 21 11 37 24 47 40-102-44-326-40-449 21Z" fill="url(#lid)"/>
+    <path d="M283 234c95-48 268-47 367-7" fill="none" stroke="#fff" stroke-width="2.2" opacity=".8"/>
+    <path d="M257 266c111-42 330-44 448 8" fill="none" stroke="#a4b6b1" stroke-width="1.1" opacity=".65"/>
+    <path d="M313 286c31-24 65-36 102-36" fill="none" stroke="#71dbcd" stroke-width="3" opacity=".7"/>
+
+    <path d="M408 262c5-29 40-48 88-49 47 0 78 21 82 50l-12 23-146-4Z" fill="#d3dcd9" opacity=".8"/>
+    <rect x="467" y="280" width="211" height="122" rx="18" fill="#263b38"/>
+    <rect x="472" y="285" width="201" height="112" rx="14" fill="#172c2a"/>
+    <rect x="477" y="291" width="192" height="101" rx="7" fill="url(#screen)"/>
+    <g clip-path="url(#sc)">
+      <rect x="477" y="291" width="192" height="22" fill="#0b3536"/>
+      <text x="489" y="306" font-family="Inter, Arial, sans-serif" font-size="6.8" font-weight="600" letter-spacing="1.2" fill="#c4eee7">ALFACYCLER</text>
+      <text x="641" y="306" font-family="Inter, Arial, sans-serif" font-size="6" fill="#76aaa3">AC-100</text>
+      <g stroke="#1d5752" stroke-width=".6" opacity=".7">
+        <path d="M490 342h166M490 362h166M490 382h166"/>
+      </g>
+      <path d="M490 378c19-4 24-24 42-25 19-1 24 19 44 15 16-3 18-25 34-28 17-3 25 16 40 12 11-3 17-13 28-14" fill="none" stroke="url(#teal)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="586" cy="331" r="15" fill="none" stroke="#1f5e59" stroke-width="4"/>
+      <path d="M586 316a15 15 0 0 1 12 24" fill="none" stroke="#72d9cb" stroke-width="4" stroke-linecap="round"/>
+      <rect x="489" y="321" width="58" height="3" rx="1.5" fill="#76c9bf"/>
+      <rect x="489" y="328" width="30" height="2.4" rx="1.2" fill="#3b706a"/>
+    </g>
+    <circle cx="704" cy="399" r="10" fill="#f4f7f6"/>
+    <circle cx="704" cy="399" r="4.5" fill="none" stroke="#15998f" stroke-width="1.8"/>
+    <text x="278" y="385" font-family="Inter, Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="2.7" fill="#60736e">ELRON</text>
+    <g stroke="#aabbb6" opacity=".6">
+      <path d="M248 400h24M248 407h24M248 414h24"/>
+      <path d="M737 400h24M737 407h24M737 414h24"/>
+    </g>
+    <path d="M304 423c89 21 274 18 360-5" fill="none" stroke="#a1b2ad" opacity=".5"/>
+  </g>
+
+  <g fill="none" stroke="#06666D" opacity=".55" stroke-width="1">
+    <path d="M146 282v96M146 282h-10M146 282h10M146 378h-10M146 378h10"/>
+    <path d="M177 464h503M177 464v-9M680 464v-9"/>
+    <path d="M250 197h174M250 197v-8M424 197v-8"/>
+    <path d="M745 134c18 27 27 55 27 84" opacity=".45"/>
+  </g>
+  <g font-family="Inter, Arial, sans-serif" font-size="9" fill="#2f7b74" opacity=".8">
+    <text x="132" y="336" transform="rotate(-90 132 336)" text-anchor="middle">420 мм</text>
+    <text x="428" y="482" text-anchor="middle">300 мм</text>
+    <text x="337" y="190" text-anchor="middle">96 проб</text>
+  </g>
+
+  <g opacity=".35" fill="#0b6d68">
+    <circle cx="743" cy="120" r="4"/>
+    <circle cx="108" cy="149" r="2.5"/>
+    <circle cx="739" cy="359" r="3"/>
+  </g>
+  <g fill="none" stroke="#06666D" opacity=".38" stroke-width="1.1">
+    <circle cx="756" cy="176" r="22"/>
+    <circle cx="756" cy="176" r="5"/>
+    <path d="M732 176h-12M792 176h12M756 150v-12M756 202v12"/>
+  </g>
+</svg>

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 498" role="img" aria-labelledby="ctaTitle">
+  <title id="ctaTitle">Лаборатория ELRON</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#043a3d"/>
+      <stop offset=".48" stop-color="#07575a"/>
+      <stop offset="1" stop-color="#031f25"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#54d4c2" stop-opacity=".44"/>
+      <stop offset=".48" stop-color="#1b8d84" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#063f43" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#9be2d8" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#9be2d8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#031f25" stop-opacity=".95"/>
+      <stop offset=".3" stop-color="#043438" stop-opacity=".7"/>
+      <stop offset=".64" stop-color="#043438" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="device" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ecf2f0"/>
+      <stop offset=".55" stop-color="#aebfbb"/>
+      <stop offset="1" stop-color="#677b76"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5f8f7"/>
+      <stop offset=".6" stop-color="#8b9c97"/>
+      <stop offset="1" stop-color="#3f5652"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#075a57"/>
+      <stop offset="1" stop-color="#021f25"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#76e1d2" stop-opacity="0"/>
+      <stop offset=".4" stop-color="#76e1d2"/>
+      <stop offset="1" stop-color="#39c5b8"/>
+    </linearGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0v64" fill="none" stroke="#8ad7cd" stroke-opacity=".05"/>
+    </pattern>
+    <filter id="blur" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#001719" flood-opacity=".55"/>
+    </filter>
+    <clipPath id="screenClip"><path d="M1013 214c85 16 160 51 214 98l-23 146c-62 31-133 46-211 44l-35-268c14-13 32-19 55-20Z"/></clipPath>
+  </defs>
+
+  <rect width="1440" height="498" fill="url(#bg)"/>
+  <rect width="1440" height="498" fill="url(#grid)"/>
+  <circle cx="1140" cy="248" r="335" fill="url(#glow)"/>
+  <circle cx="1340" cy="86" r="200" fill="url(#glow2)" filter="url(#blur)"/>
+  <circle cx="879" cy="440" r="145" fill="url(#glow2)" filter="url(#blur)" opacity=".6"/>
+
+  <g fill="none" stroke="#7fd5ca" opacity=".2">
+    <path d="M829-40c86 83 92 154 23 221-67 66-60 140 30 212 64 52 83 108 55 169" stroke-width="1.3"/>
+    <path d="M864-44c79 83 82 151 16 218-70 71-65 149 26 216 69 52 89 109 64 171" stroke-width=".8"/>
+    <path d="M0 419c173-18 279-55 389-122 148-90 256-111 444-68" stroke-width=".8" opacity=".7"/>
+    <path d="M0 444c173-17 285-55 399-122 147-87 255-105 438-65" stroke-width=".5" opacity=".45"/>
+  </g>
+
+  <g opacity=".13" fill="#b6eee5">
+    <circle cx="284" cy="74" r="3"/>
+    <circle cx="352" cy="124" r="2"/>
+    <circle cx="478" cy="46" r="4"/>
+    <circle cx="637" cy="110" r="2"/>
+    <circle cx="736" cy="39" r="3"/>
+    <circle cx="1340" cy="321" r="5"/>
+    <circle cx="1254" cy="446" r="2.5"/>
+    <circle cx="903" cy="64" r="2"/>
+  </g>
+
+  <g filter="url(#soft)" opacity=".96">
+    <path d="M870 271c66-40 339-14 398 63l15 98c-53 34-356 21-400-17l-13-144Z" fill="url(#device)"/>
+    <path d="M865 251c43-59 347-57 403 22l7 61c-78 43-333 44-412-4l2-79Z" fill="#dfe7e4"/>
+    <path d="M884 240c48-41 308-42 370 15l4 36c-84 37-302 34-381-6l7-45Z" fill="url(#lid)"/>
+    <path d="M901 235c48-26 269-30 331 5" fill="none" stroke="#fff" stroke-opacity=".63" stroke-width="2.3"/>
+    <path d="M881 286c89 31 310 31 394-2" fill="none" stroke="#6ce1d2" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M888 296c93 16 290 11 382-17" fill="none" stroke="#41625d" stroke-opacity=".55"/>
+
+    <path d="M951 235c35-78 213-98 295-34l-10 53c-74-31-214-18-285 34Z" fill="#2e4441" opacity=".45"/>
+
+    <path d="M998 206c78 17 157 58 198 96l-18 148c-50 37-128 54-208 51l-21-267c11-13 28-22 49-28Z" fill="#0c2729"/>
+    <path d="M1006 218c75 18 145 56 184 92l-17 135c-47 32-116 47-190 44l-19-247c10-12 25-19 42-24Z" fill="url(#screen)"/>
+
+    <g clip-path="url(#screenClip)">
+      <path d="M1002 265h234M1002 305h234M1002 345h234M1002 385h234" stroke="#1a6863" stroke-width=".8" opacity=".55"/>
+      <path d="M1040 245v217M1107 245v217M1174 245v217" stroke="#1a6863" stroke-width=".8" opacity=".55"/>
+      <path d="M1006 402c22 4 37-15 57-18 19-3 32 13 53 10 17-3 24-24 42-27 18-3 30 16 49 12 18-4 33-28 56-24 15 3 24 13 38 14" fill="none" stroke="url(#line)" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="1152" cy="353" r="45" fill="none" stroke="#124f4b" stroke-width="9"/>
+      <path d="M1152 308a45 45 0 0 1 36 72" fill="none" stroke="#69dbcc" stroke-width="9" stroke-linecap="round"/>
+      <text x="1152" y="349" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="500" fill="#effbf8" text-anchor="middle">95</text>
+      <text x="1152" y="364" font-family="Inter, Arial, sans-serif" font-size="8" fill="#74aea7" text-anchor="middle">°C</text>
+      <rect x="1019" y="242" width="105" height="4" rx="2" fill="#eafaf6" opacity=".85"/>
+      <rect x="1019" y="251" width="57" height="3" rx="1.5" fill="#67b4aa"/>
+      <g fill="#54c9bd">
+        <circle cx="1172" cy="417" r="2.2"/>
+      </g>
+      <rect x="1017" y="424" width="63" height="12" rx="6" fill="#0a6963"/>
+      <rect x="1088" y="424" width="46" height="12" rx="6" fill="#103a38"/>
+    </g>
+    <circle cx="966" cy="431" r="12" fill="#c9d5d2"/>
+    <circle cx="966" cy="431" r="5" fill="none" stroke="#0f8f85" stroke-width="2"/>
+    <g stroke="#8fa6a1" opacity=".55">
+      <path d="M893 455h23M893 462h23M893 469h23"/>
+    </g>
+    <text x="885" y="411" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="3" fill="#dce8e5" opacity=".7">ELRON</text>
+  </g>
+
+  <g opacity=".75">
+    <circle cx="1292" cy="132" r="5" fill="#8ce6da"/>
+    <circle cx="1324" cy="161" r="2" fill="#8ce6da"/>
+    <path d="M1273 108c8-16 23-25 43-27" fill="none" stroke="#67beb4" stroke-width=".8"/>
+  </g>
+
+  <rect width="1440" height="498" fill="url(#ink)"/>
+  <rect x="0" y="0" width="1440" height="1" fill="#fff" opacity=".06"/>
+</svg>
