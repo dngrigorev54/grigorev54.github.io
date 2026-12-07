@@ -40,39 +40,59 @@
         });
     }
 
-    /* ==========================================================
-       3. DOTTED-SCROLLSPY
-       ========================================================== */
-    const scrollspyLinks = document.querySelectorAll('.dotted-scrollspy a');
-    const sections = [];
 
-    if (scrollspyLinks.length > 0) {
+
+
+    /* ============================================================
+       МЕНЮ + DOTTED-SCROLLSPY
+       Синхронизация подсветки: активная точка справа = активный пункт меню.
+       Подключать после bootstrap.bundle.min.js и основного script.js.
+       ============================================================ */
+    (function () {
+        'use strict';
+
+        /* ---------- 1. ЭЛЕМЕНТЫ ---------- */
+        const scrollspyLinks = document.querySelectorAll('.dotted-scrollspy a');
+        const navLinks = document.querySelectorAll('.navbar-custom .nav-link[href*="#"]');
+        const navbar = document.getElementById('mainNavbar');
+
+        /* Если на странице нет ни меню, ни scrollspy — выходим без ошибок */
+        if (!scrollspyLinks.length && !navLinks.length) return;
+
+        /* ---------- 2. ЗАКРЕПЛЕНИЕ ФОНА МЕНЮ ПРИ СКРОЛЛЕ ---------- */
+        if (navbar) {
+            window.addEventListener('scroll', function () {
+                navbar.classList.toggle('scrolled', window.scrollY > 50);
+            }, { passive: true });
+        }
+
+        /* ---------- 3. СБОР СЕКЦИЙ ИЗ SCROLLSPY ---------- */
+        const sections = [];
         scrollspyLinks.forEach(function (link) {
             const sectionId = link.getAttribute('data-section');
             const sectionEl = sectionId ? document.getElementById(sectionId) : null;
-            if (sectionEl) sections.push({ el: sectionEl, link: link, id: sectionId });
-
-            // Свой обработчик клика (перехватывает раньше глобального)
-            link.addEventListener('click', function (e) {
-                e.preventDefault();
-                e.stopPropagation();
-
-                const target = sectionId ? document.getElementById(sectionId) : null;
-                if (!target) return;
-
-                const offset = 80;
-                let targetTop = target.getBoundingClientRect().top + window.scrollY - offset;
-                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-                if (targetTop > maxScroll) targetTop = maxScroll;
-                if (targetTop < 0) targetTop = 0;
-
-                window.scrollTo({ top: targetTop, behavior: 'smooth' });
-            });
+            if (sectionEl) {
+                sections.push({ el: sectionEl, link: link, id: sectionId });
+            }
         });
 
-        // Обновление активной точки
-        window.updateScrollspy = function () {
-            if (sections.length === 0) return;
+        /* ---------- 4. ПОДСВЕТКА МЕНЮ ПО ID СЕКЦИИ ---------- */
+        function syncNavbarWithScrollspy(activeSectionId) {
+            if (!navLinks.length) return;
+
+            navLinks.forEach(function (link) {
+                const href = link.getAttribute('href') || '';
+                const hashIndex = href.indexOf('#');
+                if (hashIndex === -1) return;
+
+                const targetId = href.substring(hashIndex + 1);
+                link.classList.toggle('active', targetId === activeSectionId);
+            });
+        }
+
+        /* ---------- 5. ОБНОВЛЕНИЕ АКТИВНОЙ ТОЧКИ + МЕНЮ ---------- */
+        function updateScrollspy() {
+            if (!sections.length) return;
 
             const scrollPos = window.scrollY + 100;
             const scrollBottom = window.scrollY + window.innerHeight;
@@ -80,7 +100,7 @@
 
             let activeSection = sections[0];
 
-            // Если докрутили до самого низа — активна последняя
+            // Если докрутили до низа — активна последняя секция
             if (scrollBottom >= docHeight - 3) {
                 activeSection = sections[sections.length - 1];
             } else {
@@ -94,24 +114,81 @@
                 }
             }
 
+            // Подсветка точек
             scrollspyLinks.forEach(function (l) { l.classList.remove('active'); });
             if (activeSection) activeSection.link.classList.add('active');
-        };
 
-        // Throttle через requestAnimationFrame
-        let scrollspyTicking = false;
+            // Подсветка меню
+            syncNavbarWithScrollspy(activeSection ? activeSection.id : null);
+        }
+
+        /* ---------- 6. THROTTLE СКРОЛЛА ЧЕРЕЗ RAF ---------- */
+        let ticking = false;
         window.addEventListener('scroll', function () {
-            if (!scrollspyTicking) {
+            if (!ticking) {
                 window.requestAnimationFrame(function () {
-                    window.updateScrollspy();
-                    scrollspyTicking = false;
+                    updateScrollspy();
+                    ticking = false;
                 });
-                scrollspyTicking = true;
+                ticking = true;
             }
         }, { passive: true });
 
-        window.updateScrollspy();
-    }
+        /* ---------- 7. КЛИК ПО ТОЧКАМ SCROLLSPY ---------- */
+        scrollspyLinks.forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const sectionId = link.getAttribute('data-section');
+                const target = sectionId ? document.getElementById(sectionId) : null;
+                if (!target) return;
+
+                // Мгновенная подсветка (не дожидаясь плавного скролла)
+                scrollspyLinks.forEach(function (l) { l.classList.remove('active'); });
+                link.classList.add('active');
+                syncNavbarWithScrollspy(sectionId);
+
+                // Плавная прокрутка с учётом фиксированного меню
+                const offset = 80;
+                let targetTop = target.getBoundingClientRect().top + window.scrollY - offset;
+                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                if (targetTop > maxScroll) targetTop = maxScroll;
+                if (targetTop < 0) targetTop = 0;
+
+                window.scrollTo({ top: targetTop, behavior: 'smooth' });
+            });
+        });
+
+        /* ---------- 8. КЛИК ПО МЕНЮ ---------- */
+        navLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+                const href = link.getAttribute('href') || '';
+                const hashIndex = href.indexOf('#');
+                if (hashIndex === -1) return;
+
+                const targetId = href.substring(hashIndex + 1);
+                if (!targetId) return;
+
+                // Закрываем мобильное меню
+                const navCollapse = document.getElementById('navContent');
+                if (navCollapse && navCollapse.classList.contains('show')) {
+                    const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
+                    if (bsCollapse) bsCollapse.hide();
+                }
+
+                // Мгновенная подсветка точки и меню
+                scrollspyLinks.forEach(function (spyLink) {
+                    const spyId = spyLink.getAttribute('data-section');
+                    spyLink.classList.toggle('active', spyId === targetId);
+                });
+                syncNavbarWithScrollspy(targetId);
+            });
+        });
+
+        /* ---------- 9. ИНИЦИАЛИЗАЦИЯ ---------- */
+        updateScrollspy();
+    })();
 
     /* ==========================================================
        4. ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ (IntersectionObserver)
