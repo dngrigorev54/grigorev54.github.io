@@ -6319,7 +6319,6 @@ img.lazy-img[src] {
     transform: translateY(-50%) translateX(0);
 }
 
-/* Точки скрыты на мобильных */
 @media (max-width: 991.98px) {
     .dotted-scrollspy {
         display: none;
@@ -6341,6 +6340,7 @@ img.lazy-img[src] {
     border-bottom: 1px solid rgba(255, 122, 26, 0.2);
 }
 
+/* Обычные ссылки меню */
 .navbar-custom .nav-link {
     color: var(--text-muted, #a0a0a0) !important;
     font-weight: 500;
@@ -6370,7 +6370,7 @@ img.lazy-img[src] {
     width: 100%;
 }
 
-/* АКТИВНЫЙ ПУНКТ МЕНЮ — подсветка как у активной точки */
+/* АКТИВНЫЙ ПУНКТ МЕНЮ — только для обычных ссылок */
 .navbar-custom .nav-link.active {
     color: var(--orange, #ff7a1a) !important;
 }
@@ -6379,7 +6379,6 @@ img.lazy-img[src] {
     width: 100%;
 }
 
-/* На десктопе — лёгкий фон у активного пункта */
 @media (min-width: 992px) {
     .navbar-custom .nav-link.active {
         background: rgba(255, 122, 26, 0.08);
@@ -6410,17 +6409,72 @@ img.lazy-img[src] {
     }
 
     .navbar-custom .nav-link:hover,
-    .navbar-custom .nav-link.active {
+    .navbar-custom .nav-link:not(.navbar-cta).active {
         background: rgba(255, 122, 26, 0.1);
         color: var(--orange, #ff7a1a) !important;
     }
 }
 
-/* Кнопка «Обсудить проект» — без подчёркивания и фон-эффекта */
+/* ---------- 3. КНОПКА «ОБСУДИТЬ ПРОЕКТ» — старые стили, без active ---------- */
+.navbar-custom .navbar-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    background: var(--orange, #ff7a1a) !important;
+    color: #000 !important;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.6rem 1.4rem !important;
+    border-radius: 50px !important;
+    margin-left: 0.8rem;
+    line-height: 1.2;
+    border: none;
+    box-shadow: 0 4px 14px rgba(255, 122, 26, 0.3);
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    text-decoration: none !important;
+}
+
+/* Убираем подчёркивание-полоску у кнопки */
 .navbar-custom .navbar-cta::after {
     display: none !important;
 }
 
+/* Ховер кнопки — как было до scrollspy */
+.navbar-custom .navbar-cta:hover {
+    background: var(--orange-light, #ff9e4a) !important;
+    color: #000 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(255, 122, 26, 0.5);
+}
+
+.navbar-custom .navbar-cta i {
+    font-size: 0.85rem;
+    margin: 0 !important;
+}
+
+/* Отключаем любые active-эффекты для кнопки (на случай, если JS её пометит) */
+.navbar-custom .navbar-cta.active {
+    background: var(--orange, #ff7a1a) !important;
+    color: #000 !important;
+}
+
 .navbar-custom .navbar-cta.active::after {
     display: none !important;
+}
+
+/* На мобильных кнопка тоже без active-фона */
+@media (max-width: 991.98px) {
+    .navbar-custom .navbar-cta {
+        margin: 0.8rem 0 0 0;
+        width: 100%;
+        padding: 0.75rem 1rem !important;
+        font-size: 1rem;
+    }
+
+    .navbar-custom .navbar-cta.active {
+        background: var(--orange, #ff7a1a) !important;
+        color: #000 !important;
+    }
 }
